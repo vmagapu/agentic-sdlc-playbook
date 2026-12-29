@@ -14,13 +14,32 @@ If the transformation worked, delivery metrics moved. If you can't show that, it
 
 | Family | Representative metrics |
 |---|---|
-| Speed | Deployment frequency, lead time, cycle time by tier |
-| Quality | Change failure rate, escaped defects, eval pass rates & baseline trend |
-| Reliability | MTTR, incident rate on agent-authored vs. human-authored changes |
+| Speed | Deployment frequency, lead time, cycle time by tier, time waiting for review |
+| Quality | Change failure rate, escaped defects, eval pass rates & baseline trend, rework on agent-written changes |
+| Reliability | MTTR, incident rate on agent-authored vs. human-authored changes, planning accuracy |
 | Adoption | Weekly active agentic workflows per team (behavioral, not license counts) |
-| Cost | Model spend per team/feature, spend per merged change, eval spend |
+| Cost | Model spend per team/feature, total cost per merged change, eval spend |
 
 One scorecard. The same one for the C-suite and the teams — two versions of the truth is zero versions of the truth.
+
+## From a Scrum dashboard to an agentic scorecard
+
+Many Scrum organizations already run a dashboard with some version of these five numbers. Start from it. It is your baseline, and most of it survives.
+
+| On the dashboard today | With agents | Why |
+|---|---|---|
+| **Cycle time** | Keep. Split it by risk tier, and show time waiting for review | One average hides the change. Routine work speeds up while critical work queues for a reviewer |
+| **Planning accuracy** | Keep, as a sign of predictability | It shows whether the team can still commit when output becomes uneven. Read it next to throughput, because it also rises when a team commits to less |
+| **Escaped defects** | Keep. Show the count as well as the rate, and add change failure rate | If the rate is the share of bugs found after release, catching more bugs early lowers it even when just as many escape |
+| **Story points per engineer** | Drop | Points estimate effort, and agents change the effort. The trend stops meaning anything, in either direction |
+| **Cost per story point** | Replace with total cost per merged change, by tier: people, model spend and eval spend | It inherits the problem with points. It is also a unit cost, not a return, so do not label it ROI |
+
+Two numbers are new:
+
+- **Eval pass rate** against the baseline, because tests alone do not show whether AI behavior got worse (ch. 3).
+- **Rework on agent-written changes:** the share that is reverted or largely rewritten within 30 days. This is where speed that was not real shows up first.
+
+**Making the switch.** Run the old and new numbers side by side for the length of your baseline, then retire the point-based ones. Do not convert points into the new metrics. The conversion rate would be invented, and every trend after it would inherit the invention.
 
 ## Honest-number discipline
 

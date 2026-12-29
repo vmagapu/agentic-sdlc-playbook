@@ -1,0 +1,29 @@
+# Risk policy for this repository. See playbook/02-risk-tiers.md.
+# CI reads this file from the base branch, so a change cannot loosen its own gate.
+# .sdlc/ and .github/workflows/ are always T3. That is built in and cannot be switched off here.
+
+default_tier = "T2"                                  # an unlisted path is significant until someone says otherwise
+proof_paths = ["tests/**", "examples/eval-gate/**"]  # where a test or eval may prove a criterion
+max_spec_words = 600                                 # about one page
+
+[[rule]]
+tier = "T3"
+paths = ["src/sdlc_gates/**"]
+reason = "the gate's own logic"
+
+[[rule]]
+tier = "T1"
+paths = ["playbook/**", "templates/**", "specs/**", "README.md"]
+reason = "prose, reviewed for judgment and not for behavior"
+
+[[rule]]
+tier = "T0"
+paths = [".gitignore"]
+reason = "no effect on readers or behavior"
+
+# This repository has one maintainer, and GitHub does not let authors approve
+# their own pull requests, so no review counts are required. A T3 change still
+# needs a spec that a named person approved. A team should set approvals to at
+# least 1 for T1 and T2, and 2 for T3.
+[tiers.T3]
+approvers = ["vmagapu"]

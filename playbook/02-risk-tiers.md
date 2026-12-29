@@ -17,6 +17,8 @@ Three design rules make the table real rather than decorative:
 2. **The tier decides the pipeline, automatically.** T0 routes to the fast lane; T3 routes to the gated lane with required reviewers and mandatory evals. If routing requires a human to remember the policy, the policy will be forgotten on the worst possible day.
 3. **Tiers move on evidence, in both directions.** A change class earns a lighter tier after a defined volume of clean history; it loses one after an incident. Publish the movement criteria — the legitimacy of the whole system rests on tiers being earned, not negotiated.
 
+The [`sdlc-gates`](../src/sdlc_gates) check in this repository does the first two for GitHub: it rates each pull request by the paths it touches, and requires what the tier demands. It reads the policy from the base branch, so a change cannot loosen its own gate.
+
 ## The dangerous middle
 
 T0 and T3 are easy to get right because they're obvious. The failure mode lives in T1/T2: changes that look routine but carry hidden blast radius — the "simple" dependency bump, the "mechanical" refactor across a domain boundary. Two mitigations: make blast-radius signals part of mechanical tiering (files touched, services affected, public-interface changes), and let any reviewer *escalate* a tier with one click, no justification required. Escalation must be free; de-escalation must be earned.

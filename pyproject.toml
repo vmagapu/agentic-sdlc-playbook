@@ -1,0 +1,30 @@
+[project]
+name = "sdlc-gates"
+version = "0.2.0"
+description = "Risk-tier and spec gates for agentic delivery: the mechanisms behind the Agentic SDLC Playbook"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "evalgate @ git+https://github.com/vmagapu/evalgate@67f93d2edd8f905debc26fa23225fb79cae5bbdb",
+]
+
+[project.scripts]
+sdlc-gates = "sdlc_gates.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sdlc_gates"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

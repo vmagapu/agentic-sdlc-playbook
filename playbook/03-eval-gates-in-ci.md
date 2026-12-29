@@ -11,7 +11,7 @@ Four components, adoptable in this order (reference implementation: [evalgate](h
 3. **A committed baseline.** Scores from the last accepted run, in the repo, next to the code they measure. The diff *is* the review artifact.
 4. **The gate.** Fails the build on: mean-score drops beyond tolerance, **per-tag drops** (regressions hide inside healthy aggregates), and any case flipping pass→fail — the failure mode where a change fixes ten cases, breaks ten others, and the mean stays flat.
 
-A working GitHub Actions workflow is in [`examples/ci/eval-gate.yml`](../examples/ci/eval-gate.yml).
+A complete gate you can run now is in [`examples/eval-gate`](../examples/eval-gate), and a GitHub Actions workflow to adapt is in [`examples/ci/eval-gate.yml`](../examples/ci/eval-gate.yml).
 
 ## Rules that keep the gate honest
 
