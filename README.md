@@ -6,7 +6,7 @@ This is not a thought piece. I ran this transformation across a 150+ engineer or
 
 ## The one-paragraph thesis
 
-Agents change *who types*, not *who is accountable*. The organizations that win this transition redesign the SDLC so agents do more of the work while humans own judgment at explicit gates — product intent, architecture, and risk acceptance — and they prove the change with operational metrics against a baseline, not with enthusiasm surveys. Adoption is won by making the new way visibly better, never by mandate: a mandate gets you compliance theater; enablement gets you a curve that keeps rising after you stop pushing.
+Agents change *who writes the code*, not *who is accountable*. The organizations that win this transition redesign the SDLC so agents do more of the work while humans own judgment at explicit gates — product intent, architecture, and risk acceptance — and they prove the change with operational metrics against a baseline, not with enthusiasm surveys. Adoption is won by making the new way visibly better, never by mandate: a mandate gets you compliance theater; enablement gets you a curve that keeps rising after you stop pushing.
 
 ## The playbook
 
