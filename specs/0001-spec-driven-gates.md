@@ -14,6 +14,13 @@ The playbook says governance should be a mechanism, not a memo, but ships no mec
 - Works for a single maintainer, who cannot approve their own pull requests on GitHub.
 - The eval example runs in CI without an API key or model spend.
 
+## Assumptions
+
+- Tiers come from file paths alone. The tool does not judge what the code does.
+- The policy is TOML, so Python 3.11 or later is needed.
+- A spec is approved in the file itself, because a single maintainer has no second reviewer.
+- A test proves a criterion by naming it in a comment.
+
 ## Acceptance criteria
 
 - AC1: A change gets the highest tier of any path it touches, and a path that no rule covers gets the default tier.

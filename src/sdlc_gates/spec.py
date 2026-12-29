@@ -17,8 +17,8 @@ from datetime import date
 from .policy import TIERS, Policy, at_least
 
 SECTIONS = {
-    "T2": ("Intent", "Limits", "Acceptance criteria", "Out of scope"),
-    "T3": ("Intent", "Limits", "Acceptance criteria", "Failure cases", "Out of scope"),
+    "T2": ("Intent", "Limits", "Assumptions", "Acceptance criteria", "Out of scope"),
+    "T3": ("Intent", "Limits", "Assumptions", "Acceptance criteria", "Failure cases", "Out of scope"),
 }
 _FRONT = re.compile(r"\A\+\+\+\n(.*?)\n\+\+\+\n(.*)\Z", re.DOTALL)
 _HEADING = re.compile(r"^## +(.+?) *$", re.MULTILINE)

@@ -18,7 +18,7 @@ One process for every size of change is how spec-driven development earns a bad 
 |---|---|
 | T0, trivial | None |
 | T1, routine | Two lines in the pull request: the problem, and how you will know it is fixed |
-| T2, significant | One page: intent, limits, acceptance criteria, what is out of scope |
+| T2, significant | One page: intent, limits, assumptions, acceptance criteria, what is out of scope |
 | T3, critical | One page plus failure cases, approved by a named person before any code |
 
 One page is a limit, not a target. If the spec will not fit, the change is too big. Split the change.
@@ -37,7 +37,19 @@ Choose the first, with one addition: the acceptance criteria live on as tests an
 
 A person owns the intent and the approval. An agent can draft the rest, and should: it is good at listing edge cases and at finding the criterion you forgot. If an agent wrote the intent, nobody has decided to build this.
 
+The agent also owes you its assumptions. Every spec leaves decisions open, such as cursor or offset pagination, and an agent settles them silently. So the spec has an Assumptions section for decisions already made. Before you approve, have the agent list what it is assuming and what it finds ambiguous. Settle each one: write it down as an assumption, turn it into a criterion, or rule it out of scope.
+
 A good acceptance criterion can fail. "Handles refunds correctly" cannot. "A refund above the original charge is rejected" can.
+
+## Spike the risky unknown first
+
+Some specs cannot be written yet, because one part might not work at all. Do not guess in the spec. Build the smallest thing that answers the question, then write the spec from what you learned.
+
+Keep the spike as a reference and link it from the spec. A working example tells an agent more than a page of prose, provided comments mark two things: which parts prove the approach, and which are shortcuts. Without those comments the agent copies the shortcuts too.
+
+**The spike never ships.** The real code is written from the spec, and passes the same gates as any other change.
+
+Keeping the spike, and listing assumptions in the spec, are ideas from Gregor Ojstersek's article on [how the Larridin team works](https://newsletter.eng-leadership.com/p/how-to-do-spec-driven-development).
 
 ## When the spec is wrong
 
@@ -49,7 +61,7 @@ Stopping does not have to be slow. Change the spec, have the person who approved
 
 ## When not to use it
 
-- **Exploration.** If you do not know what you want, build something to find out. Then throw it away and write the spec.
+- **Exploration.** If you do not know what you want, build something to find out. Write the spec once you do, and treat what you built as a spike.
 - **Prototypes nobody will run in production.** If one gets promoted, it needs a spec at that moment.
 - **Small fixes.** Two lines are enough.
 

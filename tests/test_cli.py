@@ -100,6 +100,8 @@ tier = "T3"
 a
 ## Limits
 b
+## Assumptions
+One currency.
 ## Acceptance criteria
 - AC1: c
 ## Failure cases

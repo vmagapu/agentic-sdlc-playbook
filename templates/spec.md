@@ -15,6 +15,11 @@ Who has what problem, and what is different for them afterwards. A person owns t
 
 What must stay true: compatibility, cost, latency, data that must not move.
 
+## Assumptions
+
+Decisions already made, so that nobody makes them silently: "cursor pagination, not offset". Before approval, ask
+the agent what it is assuming and what is ambiguous, and settle each point here. Link the spike if there is one.
+
 ## Acceptance criteria
 
 - AC1: One observable result, written so that a test or eval can fail on it.

@@ -18,6 +18,8 @@ tier = "T3"
 Stop refunds above the original charge.
 ## Limits
 No schema change.
+## Assumptions
+One currency.
 ## Acceptance criteria
 - AC1: A refund above the charge is rejected.
 - AC2: A partial refund is accepted.
@@ -134,6 +136,7 @@ def test_routine_change_needs_the_two_lines():
 def test_incomplete_specs_are_named():
     assert content_problems(DRAFT, POLICY) == []
     assert content_problems(parse_spec(TEXT.replace("Rounding. Undo with the flag.\n", "")), POLICY)
+    assert content_problems(parse_spec(TEXT.replace("One currency.\n", "")), POLICY)
     assert content_problems(parse_spec(TEXT.replace("AC2", "AC1")), POLICY)
     assert content_problems(parse_spec(TEXT + "word " * 600), POLICY)
 
