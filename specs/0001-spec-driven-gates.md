@@ -6,7 +6,7 @@ tier = "T3"
 
 ## Intent
 
-The playbook says governance should be a mechanism, not a memo, but ships no mechanism. After this change a reader can copy one policy file and one workflow, and have every pull request rated by risk and held to a spec that matches that risk. Two new chapters explain how to work this way: spec-driven development (7), and how a Scrum team gets there (8).
+The playbook says governance should be a mechanism, not a memo, but ships no mechanism. After this change a reader can copy one policy file and one workflow, and have every pull request rated by risk and held to a spec that matches that risk. Two new chapters explain how to work this way: spec-driven development (7), and how a Scrum team gets there (8). Chapter 6 gains the matching change to a Scrum dashboard.
 
 ## Limits
 
@@ -34,6 +34,7 @@ The playbook says governance should be a mechanism, not a memo, but ships no mec
 - AC8: If the gate cannot read its inputs, it fails.
 - AC9: Chapter 8 says what happens to every Scrum event, artifact, commitment and accountability in the Scrum Guide.
 - AC10: Every link between files in the playbook works.
+- AC11: Chapter 6 says what happens to each common Scrum dashboard metric, and its scorecard lists every metric that is kept or added.
 
 ## Failure cases
 
@@ -45,4 +46,4 @@ The playbook says governance should be a mechanism, not a memo, but ships no mec
 
 ## Out of scope
 
-The case study and decision records, proving that code was written after approval, judging whether a spec is any good, and support for systems other than GitHub.
+The case study, decision records and a scorecard tool, proving that code was written after approval, judging whether a spec is any good, and support for systems other than GitHub.

@@ -36,7 +36,7 @@ Habits that many teams add, but the Scrum Guide does not require:
 |---|---|
 | Backlog refinement meetings | Become spec writing, with the tier set at the same time |
 | Definition of Ready | An approved spec for T2 and T3, and two lines for T1 |
-| Story points and velocity | Retire them once cycle time by tier and change failure rate are in place. Points estimate effort, and effort is no longer what limits you |
+| Story points and velocity | Retire them once cycle time by tier and change failure rate are in place. Points estimate effort, and effort is no longer what limits you. [Chapter 6](06-measurement.md) covers the rest of the dashboard |
 | Status round in the daily | Drop it. The board and the pull requests already show status |
 
 ## The transition
