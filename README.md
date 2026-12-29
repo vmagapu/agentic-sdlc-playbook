@@ -19,6 +19,7 @@ Agents change *who types*, not *who is accountable*. The organizations that win 
 | [5 · Adoption](playbook/05-adoption.md) | Lighthouse teams → playbook → scale, without mandates |
 | [6 · Measurement](playbook/06-measurement.md) | Proving it worked — and not fooling yourself |
 | [7 · Spec-driven development](playbook/07-spec-driven-development.md) | How much spec a change needs, and what happens when the spec is wrong |
+| [8 · From Scrum](playbook/08-from-scrum.md) | What happens to the sprint, and how a Scrum team makes the move in three steps |
 
 ## The working parts
 

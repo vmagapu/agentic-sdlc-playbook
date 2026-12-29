@@ -1,12 +1,12 @@
 +++
 id = "0001"
-title = "Enforce risk tiers and approved specs in CI"
+title = "Playbook v0.2: risk tiers and specs enforced in CI, and the path from Scrum"
 tier = "T3"
 +++
 
 ## Intent
 
-The playbook says governance should be a mechanism, not a memo, but ships no mechanism. After this change a reader can copy one policy file and one workflow, and have every pull request rated by risk and held to a spec that matches that risk.
+The playbook says governance should be a mechanism, not a memo, but ships no mechanism. After this change a reader can copy one policy file and one workflow, and have every pull request rated by risk and held to a spec that matches that risk. Two new chapters explain how to work this way: spec-driven development (7), and how a Scrum team gets there (8).
 
 ## Limits
 
@@ -20,6 +20,7 @@ The playbook says governance should be a mechanism, not a memo, but ships no mec
 - The policy is TOML, so Python 3.11 or later is needed.
 - A spec is approved in the file itself, because a single maintainer has no second reviewer.
 - A test proves a criterion by naming it in a comment.
+- Teams keep Scrum at first. Chapter 8 changes what flows through the sprint before it changes the sprint.
 
 ## Acceptance criteria
 
@@ -31,14 +32,17 @@ The playbook says governance should be a mechanism, not a memo, but ships no mec
 - AC6: Only approvals of the latest commit, by someone other than the author, count as reviews.
 - AC7: The eval gate blocks a worse version, and blocks removing a case.
 - AC8: If the gate cannot read its inputs, it fails.
+- AC9: Chapter 8 says what happens to every Scrum event, artifact, commitment and accountability in the Scrum Guide.
+- AC10: Every link between files in the playbook works.
 
 ## Failure cases
 
 - **The gate blocks good work.** People then route around it. T0 needs nothing and T1 needs two lines, so most changes stay cheap. Undo by removing the workflow from the required checks.
 - **The gate passes bad work.** A marker shows that a test exists, not that it is a good test. A person still reviews the tests.
 - **Someone forges an approval.** The spec header is text, so anyone with write access can type a name. Teams should also require GitHub reviews, which this check can count.
+- **Chapter 8 reads as experience.** It is reasoning, and says so. The case study comes later, from real numbers.
 - **A pull request edits the workflow itself.** Such changes are rated T3, but only branch protection can stop a workflow from being weakened.
 
 ## Out of scope
 
-Proving that code was written after approval, judging whether a spec is any good, and support for systems other than GitHub.
+The case study and decision records, proving that code was written after approval, judging whether a spec is any good, and support for systems other than GitHub.

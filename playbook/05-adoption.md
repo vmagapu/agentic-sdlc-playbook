@@ -18,6 +18,8 @@ The playbook is a living repo, owned like a product. Teams adopting it file issu
 
 ## Phase 3 — Scale (quarters, not weeks)
 
+This chapter covers the organization. For the steps one Scrum team takes, see [chapter 8](08-from-scrum.md).
+
 - **Champions, not enforcers.** One volunteer per team who gets early tool access, a direct channel to the platform owners, and visible credit. Champions pull; program offices push; pull wins.
 - **Office hours and show-and-tells, relentlessly.** A weekly hour where anyone brings a real task and leaves with a working approach converts more engineers than any training course. Internal demos of real wins — with the messy parts left in — build the "that could be my Tuesday" effect that drives organic adoption.
 - **Enablement by role, not by tool.** Training that teaches "here is the tool" produces dabblers. Training that teaches "here is how *your* job is done agentically — a backend engineer's workflow, a reviewer's workflow, an on-call workflow" produces practitioners. Certify against the workflow, lightly, if your organization responds to credentials.

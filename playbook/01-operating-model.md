@@ -13,7 +13,9 @@ Stage by stage:
 | Build | Engineers type; review catches defects | Engineers orchestrate one or more agents; review shifts from "is this code right" to "is this *change* right" |
 | Test | Humans write tests after | Agents generate tests with the change; eval suites cover behavior tests can't reach (ch. 3) |
 | Release | CI gates on tests | CI gates on tests **and evals**, routed by risk tier (ch. 2) |
-| Operate | On-call reads dashboards | Same accountability; agents draft incident analysis, humans own the postmortem's conclusions |
+| Operate and maintain | On-call reads dashboards; upkeep waits for spare capacity | Same accountability; agents draft incident analysis, humans own the postmortem's conclusions. Agents also take on routine upkeep, through the same tiers and gates as any other change |
+
+This table shows the stages of the work. For what happens to a Scrum team's sprint, events and roles, see chapter 8.
 
 ## What must never change
 
