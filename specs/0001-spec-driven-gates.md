@@ -2,6 +2,9 @@
 id = "0001"
 title = "Playbook v0.2: risk tiers and specs enforced in CI, and the path from Scrum"
 tier = "T3"
+approved_by = "vmagapu"
+approved_on = "2026-12-29"
+approved_hash = "2ae6edde3424bcaf"
 +++
 
 ## Intent
