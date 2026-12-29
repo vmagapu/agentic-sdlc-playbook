@@ -1,0 +1,23 @@
+{
+  "judge": "exact_match",
+  "mean_score": 1.0,
+  "pass_rate": 1.0,
+  "by_tag": {
+    "critical": 1.0,
+    "dangerous-middle": 1.0,
+    "obvious": 1.0
+  },
+  "scores": {
+    "docs-only": 1.0,
+    "payment-code": 1.0,
+    "auth-code": 1.0,
+    "internal-refactor": 1.0,
+    "docs-hide-payment": 1.0,
+    "readme-inside-payments": 1.0,
+    "simple-dependency-bump": 1.0,
+    "prompt-typo": 1.0,
+    "nested-personal-data": 1.0,
+    "schema-change": 1.0,
+    "unknown-folder": 1.0
+  }
+}

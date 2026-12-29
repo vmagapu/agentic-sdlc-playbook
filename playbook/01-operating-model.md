@@ -35,4 +35,4 @@ A word of caution from running this at scale: do not rebrand job titles on day o
 
 ## The spec is the new bottleneck
 
-The single highest-ROI practice change: treat specifications and acceptance criteria as first-class, versioned artifacts, written precisely enough that an agent can act on them and an eval can verify them. Vague tickets were survivable when a human filled the gaps from context; an agent fills them from plausibility. Teams that invest in spec quality compound; teams that don't generate rework at machine speed.
+The single highest-ROI practice change: treat specifications and acceptance criteria as first-class, versioned artifacts, written precisely enough that an agent can act on them and an eval can verify them. Vague tickets were survivable when a human filled the gaps from context; an agent fills them from plausibility. Teams that invest in spec quality compound; teams that don't generate rework at machine speed. Chapter 7 covers how.

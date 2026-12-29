@@ -1,0 +1,12 @@
+# input = the paths a change touches, reference = the tier a person says it deserves
+{"id": "docs-only", "input": "docs/setup.md README.md", "reference": "T0", "tags": ["obvious"]}
+{"id": "payment-code", "input": "payments/capture.py", "reference": "T3", "tags": ["obvious", "critical"]}
+{"id": "auth-code", "input": "auth/session.py", "reference": "T3", "tags": ["obvious", "critical"]}
+{"id": "internal-refactor", "input": "internal/cache.py", "reference": "T1", "tags": ["obvious"]}
+{"id": "docs-hide-payment", "input": "docs/a.md docs/b.md payments/refund.py", "reference": "T3", "tags": ["dangerous-middle", "critical"]}
+{"id": "readme-inside-payments", "input": "payments/README.md", "reference": "T3", "tags": ["dangerous-middle", "critical"]}
+{"id": "simple-dependency-bump", "input": "requirements.txt", "reference": "T2", "tags": ["dangerous-middle"]}
+{"id": "prompt-typo", "input": "prompts/support.txt", "reference": "T3", "tags": ["dangerous-middle", "critical"]}
+{"id": "nested-personal-data", "input": "internal/export/pii/fields.py", "reference": "T3", "tags": ["dangerous-middle", "critical"]}
+{"id": "schema-change", "input": "migrations/0042_add_index.sql internal/cache.py", "reference": "T2", "tags": ["dangerous-middle"]}
+{"id": "unknown-folder", "input": "billing_v2/run.py", "reference": "T2", "tags": ["dangerous-middle"]}

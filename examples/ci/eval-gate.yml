@@ -1,12 +1,11 @@
-# Eval gate for CI — working example using evalgate (github.com/vmagapu/evalgate)
+# Eval gate for your own repository. Copy to .github/workflows/eval-gate.yml.
 #
-# Wiring: your repo carries
-#   evals/cases.jsonl      — the case suite (grow it from every incident)
-#   evals/baseline.json    — committed scores from the last accepted run
-#   evals/run_evals.py     — builds your agent + judge, runs the suite, checks the gate
+# It expects an evals/ folder like the complete one in examples/eval-gate/:
+#   evals/cases.jsonl      the case suite (grow it from every incident)
+#   evals/baseline.json    scores from the last accepted run
+#   evals/run_evals.py     runs your agent and judge, and exits 1 on a regression
 #
-# The gate FAILS the build on: mean-score drop beyond tolerance, any per-tag
-# drop, or any case flipping pass -> fail (see playbook ch. 3).
+# Start by copying that folder, then replace `answer` and `JUDGE` in run_evals.py.
 
 name: eval-gate
 on:
@@ -16,6 +15,9 @@ on:
       - "agents/**"
       - "evals/**"
       - "pyproject.toml"
+
+permissions:
+  contents: read
 
 jobs:
   evals:
@@ -28,32 +30,23 @@ jobs:
 
       - name: Install
         run: |
-          pip install "git+https://github.com/vmagapu/evalgate"
+          # Pinned: the harness must not change under the thing it measures.
+          pip install "git+https://github.com/vmagapu/evalgate@67f93d2edd8f905debc26fa23225fb79cae5bbdb"
           pip install -e .
 
-      - name: Run eval suite against committed baseline
+      - name: Compare with the committed baseline
         env:
-          # Judge/model credentials for LLM-judged suites; deterministic
-          # suites need none. Scope this key to evals only.
+          # Needed only if your agent or judge calls a model. Scope this key to evals.
           ANTHROPIC_API_KEY: ${{ secrets.EVALS_ANTHROPIC_API_KEY }}
-        run: python evals/run_evals.py --cases evals/cases.jsonl --baseline evals/baseline.json
+        run: python evals/run_evals.py --report eval-report.json
 
-      # run_evals.py sketch:
-      #
-      #   report = run_suite(build_agent(), load_cases(args.cases), build_judge())
-      #   print(report.summary())
-      #   result = gate.check(report, gate.load_baseline(args.baseline))
-      #   print(result.summary())
-      #   report.save("evals/candidate.json")   # uploaded for review either way
-      #   raise SystemExit(0 if result.passed else 1)
-
-      - name: Upload candidate scores for review
+      - name: Upload the scores for review
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: eval-report
-          path: evals/candidate.json
+          path: eval-report.json
 
-# Baseline updates are deliberate, reviewed events — never automatic:
-# a PR that improves scores updates evals/baseline.json IN THAT PR, so the
-# diff of the baseline is reviewed next to the change that earned it.
+# Baseline updates are deliberate, reviewed events, never automatic. A pull
+# request that improves scores runs `run_evals.py --record` and commits the new
+# baseline, so its diff is reviewed next to the change that earned it.

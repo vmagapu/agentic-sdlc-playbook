@@ -1,0 +1,25 @@
+# The system under evaluation in this example: a risk policy for a payments product.
+default_tier = "T2"
+
+[[rule]]
+tier = "T3"
+paths = ["payments/**", "auth/**", "**/pii/**", "prompts/**"]
+reason = "money, identity, personal data or production model behavior"
+
+[[rule]]
+tier = "T2"
+paths = ["api/**", "migrations/**", "requirements*.txt"]
+reason = "public interface, schema or dependencies"
+
+[[rule]]
+tier = "T1"
+paths = ["internal/**"]
+reason = "internal code"
+
+[[rule]]
+tier = "T0"
+paths = ["docs/**", "*.md"]
+reason = "documentation"
+
+[tiers.T3]
+approvers = ["risk-owner"]
